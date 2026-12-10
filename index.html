@@ -3,180 +3,212 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nova Analytics | Business Dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Analytics Pro</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#101827;color:#f1f5f9}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#e5edf8;font-family:Arial,sans-serif}
 .app{display:flex;min-height:100vh}
-.sidebar{width:230px;background:#172337;padding:28px 20px}
-.logo{font-size:23px;font-weight:bold;color:#60a5fa;margin-bottom:40px}
-.sidebar p{color:#8292aa;font-size:12px;margin:25px 0 12px}
-.nav{display:block;padding:13px;color:#aab8ca;text-decoration:none;border-radius:8px;margin:5px 0}
-.nav.active,.nav:hover{background:#263d5c;color:white}
-main{flex:1;padding:30px;min-width:0}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
-header h1{font-size:26px}
-header p{color:#94a3b8;margin-top:7px}
-.profile{background:#263d5c;padding:12px 18px;border-radius:10px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{background:#1b293d;padding:22px;border-radius:13px;border:1px solid #2b3b50}
-.card small{color:#94a3b8}
-.card h2{font-size:27px;margin:14px 0}
-.up{color:#34d399;font-size:13px}
-.charts{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:22px}
-.chart-card{background:#1b293d;padding:22px;border-radius:13px;min-width:0}
-.chart-card h3{margin-bottom:20px}
-.chart-container{height:280px;position:relative}
-.bottom{margin-top:22px}
-table{width:100%;border-collapse:collapse;margin-top:18px}
-th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #304057;font-size:13px}
-th{color:#94a3b8}
-.status{color:#34d399;background:#123d36;padding:5px 9px;border-radius:15px}
-@media(max-width:950px){
-.grid{grid-template-columns:repeat(2,1fr)}
-.charts{grid-template-columns:1fr}
-}
-@media(max-width:600px){
-.sidebar{width:65px;padding:15px 8px}
-.logo{font-size:13px;writing-mode:vertical-rl;margin-bottom:25px}
-.sidebar p{display:none}
-.nav{font-size:0;text-align:center;padding:14px 3px}
-.nav:before{content:"◆";font-size:14px}
-main{padding:15px}
-header h1{font-size:20px}
-.profile{font-size:11px}
-.grid{grid-template-columns:1fr 1fr;gap:9px}
-.card{padding:13px}
-.card h2{font-size:20px}
-table{min-width:520px}
-.bottom{overflow-x:auto}
+aside{width:225px;background:#111c2e;padding:25px 17px;flex-shrink:0}
+.logo{font-size:23px;font-weight:bold;color:#60a5fa;margin-bottom:35px}
+aside h5{color:#71839d;margin:25px 10px 10px}
+aside a{display:block;text-decoration:none;color:#aab8ce;padding:13px 12px;border-radius:8px;margin:4px 0}
+aside a:hover,aside a.active{background:#243b5b;color:white}
+main{padding:28px;flex:1;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+header h1{font-size:25px;margin:0}
+header p{color:#91a2bb;font-size:13px}
+select,button{background:#1d2b40;color:white;border:1px solid #354862;padding:10px;border-radius:7px;cursor:pointer}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card,.panel{background:#142137;border:1px solid #243651;border-radius:12px;padding:19px}
+.card small{color:#9bacc4}
+.card h2{font-size:25px;margin:13px 0 8px}
+.positive{color:#34d399;font-size:12px}
+.negative{color:#fb7185;font-size:12px}
+.charts{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:18px}
+.chart-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.panel h3{font-size:15px;margin:0 0 18px}
+.chart{height:270px;position:relative}
+.table-wrap{overflow-x:auto;margin-top:18px}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{text-align:left;padding:13px 9px;border-bottom:1px solid #293a52;font-size:13px}
+th{color:#8fa2bd}
+.tag{color:#34d399;background:#123e35;padding:5px 8px;border-radius:12px}
+footer{color:#70829c;font-size:11px;margin-top:20px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+.app{display:block}aside{width:100%;padding:12px}
+.logo{margin:5px}
+aside h5{display:none}
+aside a{display:inline-block;padding:9px;font-size:12px}
+main{padding:14px}
+.charts,.chart-bottom{grid-template-columns:1fr}
+header h1{font-size:19px}
 }
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="sidebar">
-<div class="logo">NOVA.</div>
-<p>MENU</p>
-<a class="nav active" href="#">Dashboard</a>
-<a class="nav" href="#analytics">Analytics</a>
-<a class="nav" href="#orders">Orders</a>
-<a class="nav" href="#customers">Customers</a>
-<p>GENERAL</p>
-<a class="nav" href="#reports">Reports</a>
-<a class="nav" href="#settings">Settings</a>
+<aside>
+<div class="logo">NOVA ANALYTICS</div>
+<h5>WORKSPACE</h5>
+<a class="active" href="#overview">▦ Overview</a>
+<a href="#revenue">◈ Revenue</a>
+<a href="#customers">♙ Customers</a>
+<a href="#products">▤ Products</a>
+<a href="#orders">▣ Orders</a>
+<h5>REPORTING</h5>
+<a href="#insights">◉ Insights</a>
+<a href="#orders">▧ Reports</a>
 </aside>
 
 <main>
 <header>
 <div>
-<h1>Business Overview</h1>
-<p>Welcome back! Here's your business performance.</p>
+<h1>Business Intelligence</h1>
+<p>Executive performance and business insights</p>
 </div>
-<div class="profile">Admin Account 👤</div>
+<div>● Admin Dashboard</div>
 </header>
 
-<section class="grid">
-<div class="card">
-<small>Total Revenue</small>
-<h2>$84,254</h2>
-<span class="up">↑ 12.8% this month</span>
+<div class="filters">
+<select id="period" onchange="updateDashboard()">
+<option value="12">Last 12 months</option>
+<option value="6">Last 6 months</option>
+<option value="3">Last 3 months</option>
+</select>
+<select id="category" onchange="updateDashboard()">
+<option value="all">All categories</option>
+<option value="Electronics">Electronics</option>
+<option value="Fashion">Fashion</option>
+<option value="Home">Home & Living</option>
+</select>
+<button onclick="downloadCSV()">Export CSV ↓</button>
 </div>
-<div class="card">
-<small>Total Orders</small>
-<h2>2,456</h2>
-<span class="up">↑ 8.2% this month</span>
+
+<section class="kpis" id="overview">
+<div class="card"><small>Total Revenue</small><h2 id="revenue">$248,650</h2><span class="positive">↑ 18.6% vs previous period</span></div>
+<div class="card"><small>Net Profit</small><h2 id="profit">$74,595</h2><span class="positive">↑ 12.4% vs previous period</span></div>
+<div class="card"><small>Total Orders</small><h2 id="ordersKpi">3,842</h2><span class="positive">↑ 9.8% vs previous period</span></div>
+<div class="card"><small>Avg. Order Value</small><h2 id="aov">$64.72</h2><span class="positive">↑ 6.2% vs previous period</span></div>
+</section>
+
+<section class="charts" id="revenue">
+<div class="panel">
+<h3>Revenue & Profit Trends</h3>
+<div class="chart"><canvas id="trend"></canvas></div>
 </div>
-<div class="card">
-<small>Customers</small>
-<h2>1,845</h2>
-<span class="up">↑ 15.4% this month</span>
-</div>
-<div class="card">
-<small>Net Profit</small>
-<h2>$32,480</h2>
-<span class="up">↑ 9.6% this month</span>
+<div class="panel">
+<h3>Revenue by Category</h3>
+<div class="chart"><canvas id="donut"></canvas></div>
 </div>
 </section>
 
-<section class="charts" id="analytics">
-<div class="chart-card">
-<h3>Revenue Overview</h3>
-<div class="chart-container">
-<canvas id="revenueChart"></canvas>
+<section class="chart-bottom">
+<div class="panel" id="customers">
+<h3>Customer Segmentation</h3>
+<div class="chart"><canvas id="customer"></canvas></div>
 </div>
-</div>
-<div class="chart-card">
-<h3>Sales Distribution</h3>
-<div class="chart-container">
-<canvas id="salesChart"></canvas>
-</div>
+<div class="panel" id="products">
+<h3>Top Product Performance</h3>
+<div class="chart"><canvas id="productsChart"></canvas></div>
 </div>
 </section>
 
-<section class="chart-card bottom" id="orders">
+<section class="panel" id="insights" style="margin-top:16px">
+<h3>Business Insights</h3>
+<p class="positive">↗ Revenue performance is showing positive growth in this sample dataset.</p>
+<p>• Electronics is the leading product category.</p>
+<p>• Returning customers contribute a significant share of sales.</p>
+<p>• Monitor product profitability to identify growth opportunities.</p>
+<p>• Track average order value to understand purchasing behavior.</p>
+</section>
+
+<section class="panel" id="orders" style="margin-top:16px">
 <h3>Recent Transactions</h3>
+<div class="table-wrap">
 <table>
-<thead>
-<tr>
-<th>Customer</th>
-<th>Order ID</th>
-<th>Date</th>
-<th>Amount</th>
-<th>Status</th>
-</tr>
-</thead>
+<thead><tr><th>Customer</th><th>Order ID</th><th>Category</th><th>Revenue</th><th>Status</th></tr></thead>
 <tbody>
-<tr><td>John Smith</td><td>#NV1021</td><td>Dec 08</td><td>$450</td><td><span class="status">Completed</span></td></tr>
-<tr><td>Sarah Wilson</td><td>#NV1022</td><td>Dec 07</td><td>$820</td><td><span class="status">Completed</span></td></tr>
-<tr><td>Michael Brown</td><td>#NV1023</td><td>Dec 06</td><td>$275</td><td><span class="status">Completed</span></td></tr>
-<tr><td>Emily Davis</td><td>#NV1024</td><td>Dec 05</td><td>$690</td><td><span class="status">Completed</span></td></tr>
-<tr><td>David Miller</td><td>#NV1025</td><td>Dec 04</td><td>$340</td><td><span class="status">Completed</span></td></tr>
+<tr><td>John Smith</td><td>NV-1021</td><td>Electronics</td><td>$1,250</td><td><span class="tag">Completed</span></td></tr>
+<tr><td>Sarah Wilson</td><td>NV-1022</td><td>Fashion</td><td>$540</td><td><span class="tag">Completed</span></td></tr>
+<tr><td>Michael Brown</td><td>NV-1023</td><td>Home</td><td>$890</td><td><span class="tag">Completed</span></td></tr>
+<tr><td>Emily Davis</td><td>NV-1024</td><td>Electronics</td><td>$2,100</td><td><span class="tag">Completed</span></td></tr>
+<tr><td>David Miller</td><td>NV-1025</td><td>Fashion</td><td>$320</td><td><span class="tag">Completed</span></td></tr>
 </tbody>
 </table>
+</div>
 </section>
+<footer>Nova Analytics Pro · Portfolio demonstration · All business data is fictional.</footer>
 </main>
 </div>
 
 <script>
-Chart.defaults.color = '#aab8ca';
-Chart.defaults.font.family = 'Arial';
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const revenue=[12000,14500,16000,15500,19000,21000,18500,23000,25000,27000,29000,35000];
+const profit=[3600,4200,4800,4400,5700,6300,5550,6900,7500,8100,8700,10500];
+const categories=['Electronics','Fashion','Home'];
+const categoryValues=[45,30,25];
+let charts={};
 
-new Chart(document.getElementById('revenueChart'), {
- type:'line',
- data:{
-  labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
-  datasets:[{
-   label:'Revenue ($)',
-   data:[12000,15000,13500,18000,21000,19500,24000,22000,28000,31000,35000,42000],
-   borderColor:'#60a5fa',
-   backgroundColor:'rgba(96,165,250,.12)',
-   fill:true,tension:.4
-  }]
- },
- options:{
-  responsive:true,maintainAspectRatio:false,
-  plugins:{legend:{display:false}}
- }
-});
+function makeChart(id,type,data,options){
+ if(charts[id])charts[id].destroy();
+ charts[id]=new Chart(document.getElementById(id),{type,data,options:{
+ responsive:true,maintainAspectRatio:false,
+ plugins:{legend:{labels:{color:'#b6c6dc'}}},
+ scales:type==='line'||type==='bar'?{
+ x:{ticks:{color:'#9aacc5'},grid:{color:'#24334a'}},
+ y:{ticks:{color:'#9aacc5'},grid:{color:'#24334a'}}
+ }:undefined,...options}});
+}
 
-new Chart(document.getElementById('salesChart'), {
- type:'doughnut',
- data:{
-  labels:['Electronics','Fashion','Home','Others'],
-  datasets:[{
-   data:[40,25,20,15],
-   backgroundColor:['#60a5fa','#34d399','#fbbf24','#a78bfa'],
-   borderWidth:0
-  }]
- },
- options:{
-  responsive:true,maintainAspectRatio:false,
-  plugins:{legend:{position:'bottom'}}
- }
-});
+function updateDashboard(){
+ const n=Number(document.getElementById('period').value);
+ const category=document.getElementById('category').value;
+ const multiplier=category==='all'?1:category==='Electronics'?.45:category==='Fashion'?.30:.25;
+ const factor=category==='all'?1:multiplier*3;
+ const r=revenue.slice(-n);
+ const p=profit.slice(-n);
+ const total=r.reduce((a,b)=>a+b,0)*factor;
+ const net=p.reduce((a,b)=>a+b,0)*factor;
+ const orders=Math.round(total/64.72);
+ document.getElementById('revenue').textContent='$'+Math.round(total).toLocaleString();
+ document.getElementById('profit').textContent='$'+Math.round(net).toLocaleString();
+ document.getElementById('ordersKpi').textContent=orders.toLocaleString();
+ document.getElementById('aov').textContent='$64.72';
+
+ makeChart('trend','line',{
+ labels:months.slice(-n),
+ datasets:[
+ {label:'Revenue',data:r.map(v=>Math.round(v*factor)),borderColor:'#60a5fa',backgroundColor:'rgba(96,165,250,.12)',fill:true,tension:.4},
+ {label:'Profit',data:p.map(v=>Math.round(v*factor)),borderColor:'#34d399',tension:.4}
+ ]},{});
+ const selected=category==='all'?categoryValues:categoryValues.map((v,i)=>categories[i]===category?v:0);
+ makeChart('donut','doughnut',{
+ labels:categories,
+ datasets:[{data:selected,backgroundColor:['#60a5fa','#a78bfa','#34d399'],borderWidth:0}]
+ },{});
+ makeChart('customer','bar',{
+ labels:['New','Returning','VIP'],
+ datasets:[{label:'Customers',data:[450,720,280],backgroundColor:['#60a5fa','#34d399','#a78bfa'],borderRadius:5}]
+ },{plugins:{legend:{display:false}}});
+ makeChart('productsChart','bar',{
+ labels:['Laptop','Smartphone','Shoes','Furniture','Accessories'],
+ datasets:[{label:'Sales ($)',data:[32000,28000,21000,18000,14000],backgroundColor:'#60a5fa',borderRadius:5}]
+ },{indexAxis:'y',plugins:{legend:{display:false}}});
+}
+function downloadCSV(){
+ const rows=[['Month','Revenue','Profit'],...months.map((m,i)=>[m,revenue[i],profit[i]])];
+ const csv=rows.map(r=>r.join(',')).join('\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ a.download='nova-analytics-report.csv';
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+updateDashboard();
 </script>
 </body>
 </html>
